@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  font-family:'Poppins', sans-serif;
+  background: radial-gradient(circle at 15% 20%, rgba(255,182,255,0.25), transparent 40%),
+              radial-gradient(circle at 85% 80%, rgba(173,216,255,0.25), transparent 40%),
+              linear-gradient(-45deg,#141e30,#243b55,#2c1a47,#1b2735);
+  background-size:400% 400%;
+  animation:bgMove 20s ease infinite;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Card */
+.card{
+  width:90%;
+  max-width:420px;
+  padding:35px;
+  text-align:center;
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(25px);
+  border-radius:30px;
+  color:white;
+  box-shadow:0 0 25px rgba(255,105,180,0.3),
+             0 15px 50px rgba(0,0,0,0.4);
+  z-index:2;
+}
+
+h1{
+  font-family:'Playfair Display', serif;
+  font-size:26px;
+  line-height:1.6;
+  min-height:100px;
+  transition:opacity 0.5s ease;
+}
+
+.fade{opacity:0;}
+
+/* Buttons */
+button{
+  margin-top:20px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:14px;
+  background:linear-gradient(45deg,#ff6ec4,#7873f5);
+  color:white;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.08);}
+
+.forgiveBtn{
+  background:linear-gradient(45deg,#ff4e50,#f9d423);
+  animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+  from{box-shadow:0 0 10px #ff4e50;}
+  to{box-shadow:0 0 25px #f9d423;}
+}
+
+/* Language button */
+.langBtn{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:12px;
+  background:rgba(255,255,255,0.2);
+}
+
+/* Teddy & Hug */
+.teddy{font-size:80px;margin-top:15px;}
+.hug{font-size:90px;margin-top:20px;animation:hugMove 1s infinite alternate;}
+@keyframes hugMove{
+  from{transform:scale(1);}
+  to{transform:scale(1.1);}
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  bottom:-30px;
+  font-size:18px;
+  animation:floatUp 9s linear infinite;
+  opacity:0.6;
+  filter:drop-shadow(0 0 6px #ff4da6);
+}
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:0;}
+  30%{opacity:1;}
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* Tiny Sparkle Stars */
+.sparkle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 8px white, 0 0 15px #c084fc;
+  opacity:0.4;
+  animation:twinkle 4s infinite ease-in-out;
+}
+@keyframes twinkle{
+  0%{opacity:0.2; transform:scale(0.8);}
+  50%{opacity:1; transform:scale(1.4);}
+  100%{opacity:0.2; transform:scale(0.8);}
+}
+
+</style>
+</head>
+<body>
+
+<button class="langBtn" onclick="toggleLang()">Hindi</button>
+
+<div class="card">
+  <h1 id="text"></h1>
+  <div id="extra"></div>
+  <button id="nextBtn" onclick="next()">Next</button>
+</div>
+
+<script>
+
+let lang="en";
+
+const messages={
+  en:[
+    "I was wrong... and I’m truly sorry 💔",
+    "You deserved better... I promise to grow ✨",
+    "Please forgive me... I need you 🤍",
+    "This is for you 🧸🌹",
+    "Will you forgive me? 🥺"
+  ],
+  hi:[
+    "Mujhse galti ho gayi... mujhe maaf kar do 💔",
+    "Tum better deserve karte ho... main sudharunga ✨",
+    "Please mujhe maaf kar do... mujhe tumhari zarurat hai 🤍",
+    "Yeh sirf tumhare liye hai 🧸🌹",
+    "Kya tum mujhe maaf karoge? 🥺"
+  ]
+};
+
+let index=0;
+let text=document.getElementById("text");
+let extra=document.getElementById("extra");
+let nextBtn=document.getElementById("nextBtn");
+
+function showText(){
+  text.classList.add("fade");
+  setTimeout(()=>{
+    text.innerHTML=messages[lang][index];
+    text.classList.remove("fade");
+  },300);
+}
+
+showText();
+
+function next(){
+  index++;
+  if(index<messages[lang].length){
+    showText();
+
+    if(index==3){
+      extra.innerHTML="<div class='teddy'>🧸🌹</div>";
+    }
+
+    if(index==4){
+      nextBtn.style.display="none";
+      extra.innerHTML="<button class='forgiveBtn' onclick='hug()'>Yes ❤️</button>";
+    }
+  }
+}
+
+function hug(){
+  text.innerHTML = lang=="en" ?
+  "Thank you for hugging me 🤗💞" :
+  "Thank you mujhe hug karne ke liye 🤗💞";
+  extra.innerHTML="<div class='hug'>🤗💖🤗</div>";
+}
+
+function toggleLang(){
+  lang = lang=="en" ? "hi" : "en";
+  document.querySelector(".langBtn").innerText = lang=="en" ? "Hindi" : "English";
+  index=0;
+  nextBtn.style.display="inline-block";
+  extra.innerHTML="";
+  showText();
+}
+
+/* Floating Hearts */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),9000);
+}
+setInterval(createHeart,600);
+
+/* Sparkle Stars */
+function createSparkle(){
+  const sparkle=document.createElement("div");
+  sparkle.classList.add("sparkle");
+  sparkle.style.left=Math.random()*100+"vw";
+  sparkle.style.top=Math.random()*100+"vh";
+  document.body.appendChild(sparkle);
+  setTimeout(()=>sparkle.remove(),4000);
+}
+setInterval(createSparkle,300);
+
+</script>
+
+</body>
+</html>
